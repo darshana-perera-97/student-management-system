@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Row, Col, Card, Button } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
+import config from '../config/api';
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -17,7 +18,7 @@ const Dashboard = () => {
   // Fetch student count from backend
   const fetchStudentCount = async () => {
     try {
-      const response = await fetch('http://localhost:5555/api/students?page=1&limit=1');
+      const response = await fetch(`${config.API_BASE_URL}${config.ENDPOINTS.STUDENTS}?page=1&limit=1`);
       const data = await response.json();
       setStudentCount(data.pagination?.totalStudents || 0);
     } catch (error) {
@@ -29,7 +30,7 @@ const Dashboard = () => {
   // Fetch teacher count from backend
   const fetchTeacherCount = async () => {
     try {
-      const response = await fetch('http://localhost:5555/api/teachers?page=1&limit=1');
+      const response = await fetch(`${config.API_BASE_URL}${config.ENDPOINTS.TEACHERS}?page=1&limit=1`);
       const data = await response.json();
       setTeacherCount(data.pagination?.totalTeachers || 0);
     } catch (error) {
@@ -41,7 +42,7 @@ const Dashboard = () => {
   // Fetch course count from backend
   const fetchCourseCount = async () => {
     try {
-      const response = await fetch('http://localhost:5555/api/courses?page=1&limit=1');
+      const response = await fetch(`${config.API_BASE_URL}${config.ENDPOINTS.COURSES}?page=1&limit=1`);
       const data = await response.json();
       setCourseCount(data.pagination?.totalCourses || 0);
     } catch (error) {
@@ -53,7 +54,7 @@ const Dashboard = () => {
   // Fetch classes count from backend (courses with enrolled students)
   const fetchClassesCount = async () => {
     try {
-      const response = await fetch('http://localhost:5555/api/classes/count');
+      const response = await fetch(`${config.API_BASE_URL}${config.ENDPOINTS.CLASSES_COUNT}`);
       const data = await response.json();
       setClassesCount(data.totalClasses || 0);
     } catch (error) {

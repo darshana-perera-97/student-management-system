@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Table, Button, Modal, Form, Row, Col, Alert, Pagination } from 'react-bootstrap';
+import config from '../config/api';
 
 const Courses = () => {
   const navigate = useNavigate();
@@ -39,7 +40,7 @@ const Courses = () => {
   // Fetch courses data
   const fetchCourses = async (page = 1) => {
     try {
-      const response = await fetch(`http://localhost:5555/api/courses?page=${page}&limit=15`);
+      const response = await fetch(`${config.API_BASE_URL}${config.ENDPOINTS.COURSES}?page=${page}&limit=15`);
       const data = await response.json();
       setCourses(data.courses || []);
       setPagination(data.pagination || {
@@ -59,7 +60,7 @@ const Courses = () => {
   // Fetch teachers data for dropdown
   const fetchTeachers = async () => {
     try {
-      const response = await fetch('http://localhost:5555/api/teachers');
+      const response = await fetch(`${config.API_BASE_URL}${config.ENDPOINTS.TEACHERS}`);
       const data = await response.json();
       setTeachers(data.teachers || []);
     } catch (error) {
@@ -88,8 +89,8 @@ const Courses = () => {
 
     try {
       const url = modalMode === 'add' 
-        ? 'http://localhost:5555/api/courses'
-        : `http://localhost:5555/api/courses/${selectedCourse.courseId}`;
+        ? `${config.API_BASE_URL}${config.ENDPOINTS.COURSES}`
+        : `${config.API_BASE_URL}${config.ENDPOINTS.COURSE_BY_ID(selectedCourse.courseId)}`;
       
       const method = modalMode === 'add' ? 'POST' : 'PUT';
 
@@ -165,7 +166,7 @@ const Courses = () => {
   const handleViewStudents = async (course) => {
     setSelectedCourse(course);
     try {
-      const response = await fetch('http://localhost:5555/api/students');
+      const response = await fetch(`${config.API_BASE_URL}${config.ENDPOINTS.STUDENTS}`);
       const data = await response.json();
       const students = data.students || [];
       
@@ -195,7 +196,7 @@ const Courses = () => {
 
     setLoading(true);
     try {
-      const response = await fetch(`http://localhost:5555/api/courses/${selectedCourse.courseId}`, {
+      const response = await fetch(`${config.API_BASE_URL}${config.ENDPOINTS.COURSE_BY_ID(selectedCourse.courseId)}`, {
         method: 'DELETE',
       });
 

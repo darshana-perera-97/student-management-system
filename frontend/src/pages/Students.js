@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Table, Button, Modal, Form, Row, Col, Alert, Pagination, Card, Badge } from 'react-bootstrap';
+import config from '../config/api';
 import QRCode from 'qrcode';
 
 const Students = () => {
@@ -43,7 +44,7 @@ const Students = () => {
   // Fetch students data
   const fetchStudents = async (page = 1) => {
     try {
-      const response = await fetch(`http://localhost:5555/api/students?page=${page}&limit=15`);
+      const response = await fetch(`${config.API_BASE_URL}${config.ENDPOINTS.STUDENTS}?page=${page}&limit=15`);
       const data = await response.json();
       setStudents(data.students || []);
       setPagination(data.pagination || {
@@ -63,7 +64,7 @@ const Students = () => {
   // Fetch courses data for dropdown
   const fetchCourses = async () => {
     try {
-      const response = await fetch('http://localhost:5555/api/courses');
+      const response = await fetch(`${config.API_BASE_URL}${config.ENDPOINTS.COURSES}`);
       const data = await response.json();
       setCourses(data.courses || []);
     } catch (error) {
@@ -108,8 +109,8 @@ const Students = () => {
 
     try {
       const url = modalMode === 'add' 
-        ? 'http://localhost:5555/api/students'
-        : `http://localhost:5555/api/students/${selectedStudent.userId}`;
+        ? `${config.API_BASE_URL}${config.ENDPOINTS.STUDENTS}`
+        : `${config.API_BASE_URL}${config.ENDPOINTS.STUDENT_BY_ID(selectedStudent.userId)}`;
       
       const method = modalMode === 'add' ? 'POST' : 'PUT';
 
@@ -216,7 +217,7 @@ const Students = () => {
 
     setLoading(true);
     try {
-      const response = await fetch(`http://localhost:5555/api/students/${selectedStudent.userId}`, {
+      const response = await fetch(`${config.API_BASE_URL}${config.ENDPOINTS.STUDENT_BY_ID(selectedStudent.userId)}`, {
         method: 'DELETE',
       });
 

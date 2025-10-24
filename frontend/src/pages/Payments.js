@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Form, Button, Card, Table, Alert, Row, Col, Modal, Badge } from 'react-bootstrap';
+import config from '../config/api';
 
 const Payments = () => {
   const navigate = useNavigate();
@@ -29,13 +30,13 @@ const Payments = () => {
     setLoading(true);
     setError('');
     try {
-      const response = await fetch(`http://localhost:5555/api/students/${id}`);
+      const response = await fetch(`${config.API_BASE_URL}${config.ENDPOINTS.STUDENT_BY_ID(id)}`);
       if (response.ok) {
         const data = await response.json();
         setStudent(data.student);
         
         // Fetch courses data to get course details
-        const coursesResponse = await fetch('http://localhost:5555/api/courses');
+        const coursesResponse = await fetch(`${config.API_BASE_URL}${config.ENDPOINTS.COURSES}`);
         if (coursesResponse.ok) {
           const coursesData = await coursesResponse.json();
           const enrolledCourses = coursesData.courses.filter(course => 
@@ -45,14 +46,14 @@ const Payments = () => {
         }
         
         // Fetch student payments
-        const paymentsResponse = await fetch(`http://localhost:5555/api/payments/student/${id}`);
+        const paymentsResponse = await fetch(`${config.API_BASE_URL}${config.ENDPOINTS.PAYMENTS_BY_STUDENT(id)}`);
         if (paymentsResponse.ok) {
           const paymentsData = await paymentsResponse.json();
           setStudentPayments(paymentsData.payments || []);
         }
         
         // Fetch payment status for current month
-        const statusResponse = await fetch(`http://localhost:5555/api/payments/status/${id}`);
+        const statusResponse = await fetch(`${config.API_BASE_URL}${config.ENDPOINTS.PAYMENT_STATUS(id)}`);
         if (statusResponse.ok) {
           const statusData = await statusResponse.json();
           setCoursePaymentStatus(statusData.coursePaymentStatus || []);
@@ -105,7 +106,7 @@ const Payments = () => {
     setPaymentLoading(true);
     
     try {
-      const response = await fetch('http://localhost:5555/api/payments', {
+      const response = await fetch(`${config.API_BASE_URL}${config.ENDPOINTS.PAYMENTS}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -124,14 +125,14 @@ const Payments = () => {
         alert(`Payment of Rs. ${paymentData.amount} recorded successfully for ${student.studentName}`);
         
         // Refresh student payments
-        const paymentsResponse = await fetch(`http://localhost:5555/api/payments/student/${student.userId}`);
+        const paymentsResponse = await fetch(`${config.API_BASE_URL}${config.ENDPOINTS.PAYMENTS_BY_STUDENT(student.userId)}`);
         if (paymentsResponse.ok) {
           const paymentsData = await paymentsResponse.json();
           setStudentPayments(paymentsData.payments || []);
         }
         
         // Refresh payment status
-        const statusResponse = await fetch(`http://localhost:5555/api/payments/status/${student.userId}`);
+        const statusResponse = await fetch(`${config.API_BASE_URL}${config.ENDPOINTS.PAYMENT_STATUS(student.userId)}`);
         if (statusResponse.ok) {
           const statusData = await statusResponse.json();
           setCoursePaymentStatus(statusData.coursePaymentStatus || []);

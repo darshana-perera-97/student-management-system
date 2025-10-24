@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Table, Button, Modal, Form, Row, Col, Alert, Pagination } from 'react-bootstrap';
+import config from '../config/api';
 
 const Teachers = () => {
   const navigate = useNavigate();
@@ -35,7 +36,7 @@ const Teachers = () => {
   // Fetch teachers data
   const fetchTeachers = async (page = 1) => {
     try {
-      const response = await fetch(`http://localhost:5555/api/teachers?page=${page}&limit=15`);
+      const response = await fetch(`${config.API_BASE_URL}${config.ENDPOINTS.TEACHERS}?page=${page}&limit=15`);
       const data = await response.json();
       setTeachers(data.teachers || []);
       setPagination(data.pagination || {
@@ -71,9 +72,9 @@ const Teachers = () => {
     setLoading(true);
 
     try {
-      const url = modalMode === 'add'
-        ? 'http://localhost:5555/api/teachers'
-        : `http://localhost:5555/api/teachers/${selectedTeacher.teacherId}`;
+      const url = modalMode === 'add' 
+        ? `${config.API_BASE_URL}${config.ENDPOINTS.TEACHERS}`
+        : `${config.API_BASE_URL}${config.ENDPOINTS.TEACHER_BY_ID(selectedTeacher.teacherId)}`;
 
       const method = modalMode === 'add' ? 'POST' : 'PUT';
 
@@ -130,7 +131,7 @@ const Teachers = () => {
   const handleIncome = async (teacher) => {
     try {
       setSelectedTeacher(teacher);
-      const response = await fetch(`http://localhost:5555/api/teachers/${teacher.teacherId}/income`);
+      const response = await fetch(`${config.API_BASE_URL}${config.ENDPOINTS.TEACHER_INCOME(teacher.teacherId)}`);
       const data = await response.json();
       
       if (response.ok) {
@@ -151,7 +152,7 @@ const Teachers = () => {
     if (!selectedTeacher || !paidAmount) return;
     
     try {
-      const response = await fetch(`http://localhost:5555/api/teachers/${selectedTeacher.teacherId}/paid-amount`, {
+      const response = await fetch(`${config.API_BASE_URL}${config.ENDPOINTS.TEACHER_PAID_AMOUNT(selectedTeacher.teacherId)}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -203,7 +204,7 @@ const Teachers = () => {
 
     setLoading(true);
     try {
-      const response = await fetch(`http://localhost:5555/api/teachers/${selectedTeacher.teacherId}`, {
+      const response = await fetch(`${config.API_BASE_URL}${config.ENDPOINTS.TEACHER_BY_ID(selectedTeacher.teacherId)}`, {
         method: 'DELETE',
       });
 
@@ -305,7 +306,7 @@ const Teachers = () => {
 
   return (
     <div className="container p-4 page-container">
-      <button
+      <button 
         className="back-button mb-3"
         onClick={handleBackClick}
       >
