@@ -1,0 +1,24 @@
+{
+  "name": "student-management-backend",
+  "version": "1.0.0",
+  "description": "Student Management System Backend API",
+  "main": "server5555.js",
+  "scripts": {
+    "start": "node server5555.js",
+    "dev": "nodemon server5555.js",
+    "build-frontend": "cd ../frontend && npm run build",
+    "serve": "npm run build-frontend && npm start",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["student", "management", "api", "express"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
